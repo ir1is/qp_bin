@@ -1,0 +1,43 @@
+{
+  "parameters": {
+    "L": 20,
+    "t": 1.0,
+    "a": 1.0,
+    "mu": 0.0,
+    "g": 0.0,
+    "Delta": 0.0,
+    "W": 0.0,
+    "temperature": 0.0,
+    "eta": 0.12,
+    "boundary": "periodic",
+    "dos": "per site, per spin"
+  },
+  "all_checks_passed": true,
+  "errors": {
+    "normal_matrix_hermiticity_error": 0.0,
+    "bdg_matrix_hermiticity_error": 0.0,
+    "onsite_diagonal_error": 0.0,
+    "four_neighbours_error": 0,
+    "zero_pairing_block_error": 0.0,
+    "bdg_spectrum_vs_exact_k_error": 5.329070518200751e-15,
+    "particle_hole_spectrum_error": 3.9968028886505635e-15,
+    "sampled_eigenpair_residual": 6.450013582715554e-15,
+    "electron_weight_sum_error": 0.0,
+    "electron_first_moment_error": 3.9898639947466563e-17,
+    "electron_second_moment_error": 2.6645352591003757e-15,
+    "half_filling_site_error": 1.7763568394002505e-15,
+    "dos_vs_bcs_normal_limit_error": 1.0547118733938987e-15,
+    "dos_integral_error": 0.0,
+    "dos_even_symmetry_error": 2.1649348980190553e-15,
+    "band_edge_error": 3.552713678800501e-15,
+    "bcs_limit_vs_normal_count_error": 8.881784197001252e-16
+  },
+  "mean_density_both_spins": 1.0,
+  "normal_zero_energy_states": 38,
+  "bdg_zero_energy_eigenvalues": 76,
+  "electron_weight_at_zero": 0.095,
+  "electron_spectral_weight": 1.0,
+  "dos_integral": 1.0,
+  "raw_second_moment": 4.000000000000003,
+  "seconds": 3.2977333960000124
+}

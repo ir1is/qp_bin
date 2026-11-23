@@ -1,0 +1,51 @@
+{
+  "all_checks_passed": true,
+  "errors": {
+    "hermiticity": 0.0,
+    "spectrum_vs_finite_k_bcs": 4.884981308350689e-15,
+    "particle_hole_spectrum": 3.9968028886505635e-15,
+    "positive_spectral_gap_vs_delta0": 8.881784197001252e-16,
+    "sampled_eigenpair_residual": 5.070585666821447e-15,
+    "electron_weight_sum": 0.0,
+    "reference_weight_sum": 0.0,
+    "local_electron_completeness": 2.220446049250313e-15,
+    "half_filling": 1.7763568394002505e-15,
+    "raw_second_moment": 1.7763568394002505e-15,
+    "Gaussian_dos_vs_reference": 7.882583474838611e-15,
+    "Gaussian_dos_even_symmetry": 7.105427357601002e-15,
+    "Lorentzian_dos_vs_reference": 7.882583474838611e-15,
+    "Lorentzian_dos_even_symmetry": 5.218048215738236e-15
+  },
+  "spectral_gap": 0.17599999999999913,
+  "electron_spectral_weight": 1.0,
+  "mean_density_both_spins": 1.0000000000000002,
+  "parameters": {
+    "L": 20,
+    "t": 1,
+    "a": 1,
+    "mu": 0,
+    "W": 0,
+    "temperature": 0,
+    "reference_kBTc": 0.1,
+    "delta0": 0.17600000000000002,
+    "self_consistent": false,
+    "common_fwhm": 0.04,
+    "kernel_widths": {
+      "Gaussian": 0.016986436005760382,
+      "Lorentzian": 0.02
+    }
+  },
+  "display_window": {
+    "omega_min": -0.8,
+    "omega_max": 0.8,
+    "note": "A zoom: these finite-window areas need not equal one."
+  },
+  "dos_at_zero": {
+    "Gaussian": 1.0883499087987094e-23,
+    "Lorentzian": 0.02975709377804524
+  },
+  "dos_integral_over_display_window": {
+    "Gaussian": 0.3350731092889071,
+    "Lorentzian": 0.32897258729738477
+  }
+}

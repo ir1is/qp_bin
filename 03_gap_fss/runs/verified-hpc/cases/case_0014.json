@@ -1,0 +1,29 @@
+{
+  "case": {
+    "index": 14,
+    "L": 24,
+    "U": 1.0
+  },
+  "plan_sha256": "ba7daaa5818fad9c09fdfed2aec76e67e8130b5809cbb707dab0efd48e42f3e0",
+  "passed": true,
+  "delta": 0.08470413017150996,
+  "delta_min": 0.08470413017150964,
+  "delta_max": 0.08470413017151021,
+  "iterations": 37,
+  "residual": 1.2210024658010354e-10,
+  "checks": {
+    "finite_BCS_gap": 0.08470412994102518,
+    "gap_abs_error": 2.304847840362001e-10,
+    "gap_relative_error": 2.7210572164152322e-09,
+    "field_spread": 3.191891195797325e-16,
+    "particle_hole_error": 2.6645352591003757e-15,
+    "spectrum_error": 6.217248937900877e-15,
+    "sampled_eigenpair_error": 7.290766624931724e-15,
+    "electron_sum_rule_error": 2.4424906541753444e-15,
+    "density_error_from_one": 2.220446049250313e-15,
+    "positive_vs_signed_gap_rhs_error": 4.579669976578771e-16,
+    "density": 1.0,
+    "passed": true
+  },
+  "seconds": 10.080424193999988
+}

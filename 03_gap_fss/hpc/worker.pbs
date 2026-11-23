@@ -1,0 +1,25 @@
+#!/bin/bash -l
+#PBS -N clean-gap
+#PBS -j oe
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit from the project directory.}"
+: "${GAP_RUN:?Missing run ID}"
+: "${BDG_PYTHON:?Missing absolute Python path}"
+mkdir -p logs
+exec >"logs/${GAP_ACTION:-case}-${PBS_JOBID:-manual}.log" 2>&1
+if [[ -n ${BDG_PYTHON_MODULE:-} ]]; then
+    type module >/dev/null 2>&1 || { echo "The module command is unavailable."; exit 2; }
+    module load "$BDG_PYTHON_MODULE"
+fi
+export BDG_THREADS=${GAP_THREADS:-1}
+"$BDG_PYTHON" clean_gap_fss.py check-env
+case "${GAP_ACTION:-case}" in
+    case)
+        "$BDG_PYTHON" -u clean_gap_fss.py case --run-dir "runs/$GAP_RUN" \
+            --index "${PBS_ARRAY_INDEX:-1}"
+        ;;
+    analyze)
+        "$BDG_PYTHON" -u clean_gap_fss.py analyze --run-dir "runs/$GAP_RUN"
+        ;;
+    *) echo "Unknown GAP_ACTION"; exit 2 ;;
+esac

@@ -1,0 +1,136 @@
+{
+  "version": "3.0",
+  "script_sha256": "6c3a682924fb120710d229f5c6f424f3f7ff644d0d7a7e9e619ea2dbd306cf04",
+  "model": {
+    "geometry": "clean square",
+    "boundary": "periodic",
+    "t": 1.0,
+    "mu": 0.0,
+    "temperature": 0.0,
+    "onsite_energy": 0.0,
+    "mean_field": "pairing only; no Hartree channel"
+  },
+  "sizes": [
+    8,
+    12,
+    16,
+    24,
+    32
+  ],
+  "U": [
+    0.5,
+    1.0,
+    2.0,
+    3.0
+  ],
+  "fit_last": 3,
+  "solver": {
+    "mix": 0.8,
+    "atol": 1e-10,
+    "rtol": 1e-09,
+    "max_iter": 500,
+    "seed": 0.2
+  },
+  "cases": [
+    {
+      "index": 1,
+      "L": 8,
+      "U": 0.5
+    },
+    {
+      "index": 2,
+      "L": 8,
+      "U": 1.0
+    },
+    {
+      "index": 3,
+      "L": 8,
+      "U": 2.0
+    },
+    {
+      "index": 4,
+      "L": 8,
+      "U": 3.0
+    },
+    {
+      "index": 5,
+      "L": 12,
+      "U": 0.5
+    },
+    {
+      "index": 6,
+      "L": 12,
+      "U": 1.0
+    },
+    {
+      "index": 7,
+      "L": 12,
+      "U": 2.0
+    },
+    {
+      "index": 8,
+      "L": 12,
+      "U": 3.0
+    },
+    {
+      "index": 9,
+      "L": 16,
+      "U": 0.5
+    },
+    {
+      "index": 10,
+      "L": 16,
+      "U": 1.0
+    },
+    {
+      "index": 11,
+      "L": 16,
+      "U": 2.0
+    },
+    {
+      "index": 12,
+      "L": 16,
+      "U": 3.0
+    },
+    {
+      "index": 13,
+      "L": 24,
+      "U": 0.5
+    },
+    {
+      "index": 14,
+      "L": 24,
+      "U": 1.0
+    },
+    {
+      "index": 15,
+      "L": 24,
+      "U": 2.0
+    },
+    {
+      "index": 16,
+      "L": 24,
+      "U": 3.0
+    },
+    {
+      "index": 17,
+      "L": 32,
+      "U": 0.5
+    },
+    {
+      "index": 18,
+      "L": 32,
+      "U": 1.0
+    },
+    {
+      "index": 19,
+      "L": 32,
+      "U": 2.0
+    },
+    {
+      "index": 20,
+      "L": 32,
+      "U": 3.0
+    }
+  ]
+}

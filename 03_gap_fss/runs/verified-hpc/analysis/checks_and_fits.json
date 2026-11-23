@@ -1,0 +1,81 @@
+{
+  "all_cases_verified": true,
+  "max_errors": {
+    "gap_abs_error": 1.2957749317976663e-09,
+    "gap_relative_error": 7.064263903982413e-09,
+    "field_spread": 4.551914400963142e-15,
+    "particle_hole_error": 7.549516567451064e-15,
+    "spectrum_error": 9.769962616701378e-15,
+    "sampled_eigenpair_error": 8.587543126918236e-15,
+    "electron_sum_rule_error": 4.6629367034256575e-15,
+    "density_error_from_one": 3.3306690738754696e-15,
+    "positive_vs_signed_gap_rhs_error": 6.5503158452884236e-15
+  },
+  "fit_note": "Delta_inf+a/L is a diagnostic ansatz, not an assumed scaling law or a statistical confidence interval.",
+  "fits_by_U": {
+    "0.5": {
+      "delta_infinity_fit": 0.00767212553794109,
+      "coefficient": 0.48149288664518686,
+      "fit_sizes": [
+        16,
+        24,
+        32
+      ],
+      "rms_residual": 0.00011374294263273232,
+      "bulk_BCS": 0.004427011957883254,
+      "weak_coupling_formula": 0.004427013952664856,
+      "weak_formula_relative_error_from_bulk": 4.5059322654414573e-07,
+      "absolute_error_from_bulk_BCS": 0.003245113580057836,
+      "relative_error_from_bulk_BCS": 0.7330257091985505,
+      "intercept_with_one_more_size": 0.008399223561910548
+    },
+    "1.0": {
+      "delta_infinity_fit": 0.04863536762714938,
+      "coefficient": 0.8633301871946745,
+      "fit_sizes": [
+        16,
+        24,
+        32
+      ],
+      "rms_residual": 6.961137213943604e-05,
+      "bulk_BCS": 0.059755431080177834,
+      "weak_coupling_formula": 0.05975816741465566,
+      "weak_formula_relative_error_from_bulk": 4.57922305698389e-05,
+      "absolute_error_from_bulk_BCS": 0.011120063453028455,
+      "relative_error_from_bulk_BCS": 0.1860929333453879,
+      "intercept_with_one_more_size": 0.049680271084669186
+    },
+    "2.0": {
+      "delta_infinity_fit": 0.36816629982605853,
+      "coefficient": 0.24021277724765625,
+      "fit_sizes": [
+        16,
+        24,
+        32
+      ],
+      "rms_residual": 0.0006615291185269403,
+      "bulk_BCS": 0.37608409968087786,
+      "weak_coupling_formula": 0.37638337700445196,
+      "weak_formula_relative_error_from_bulk": 0.0007957723387615887,
+      "absolute_error_from_bulk_BCS": 0.00791779985481933,
+      "relative_error_from_bulk_BCS": 0.02105326936591548,
+      "intercept_with_one_more_size": 0.3623113038525975
+    },
+    "3.0": {
+      "delta_infinity_fit": 0.8487810289582127,
+      "coefficient": 0.008094329148944618,
+      "fit_sizes": [
+        16,
+        24,
+        32
+      ],
+      "rms_residual": 3.408831491988393e-05,
+      "bulk_BCS": 0.8490653922784425,
+      "weak_coupling_formula": 0.8505578712454237,
+      "weak_formula_relative_error_from_bulk": 0.0017577903663888743,
+      "absolute_error_from_bulk_BCS": 0.0002843633202297413,
+      "relative_error_from_bulk_BCS": 0.00033491333272536353,
+      "intercept_with_one_more_size": 0.8478821660085704
+    }
+  }
+}
