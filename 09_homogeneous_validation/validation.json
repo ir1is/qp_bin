@@ -1,0 +1,6 @@
+{
+  "required_pass": true,
+  "tolerance": 2e-08,
+  "cases": 20,
+  "note": "Signed seeds are diagnostic only; PASS is not a global energy-minimum proof."
+}
