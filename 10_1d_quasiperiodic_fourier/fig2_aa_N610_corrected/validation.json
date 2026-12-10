@@ -1,0 +1,133 @@
+{
+  "original": {
+    "clean normal dispersion": {
+      "error": 4.440892098500626e-16,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "phase 1: AA matrix": {
+      "error": 2.511144918888662e-15,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "phase 1: exact BdG spectrum": {
+      "error": 2.220446049250313e-15,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "phase 1: exact local update": {
+      "error": 4.163336342344337e-16,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "phase 1: exact filling": {
+      "error": 2.220446049250313e-16,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "phase 1: PHS": {
+      "error": 2.220446049250313e-15,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "phase 2: AA matrix": {
+      "error": 7.533434756665987e-15,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "phase 2: exact BdG spectrum": {
+      "error": 3.552713678800501e-15,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "phase 2: exact local update": {
+      "error": 2.636779683484747e-16,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "phase 2: exact filling": {
+      "error": 2.220446049250313e-16,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "phase 2: PHS": {
+      "error": 4.440892098500626e-15,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "phase 3: AA matrix": {
+      "error": 2.511144918888662e-15,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "phase 3: exact BdG spectrum": {
+      "error": 2.220446049250313e-15,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "phase 3: exact local update": {
+      "error": 4.996003610813204e-16,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "phase 3: exact filling": {
+      "error": 2.220446049250313e-16,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "phase 3: PHS": {
+      "error": 3.3306690738754696e-15,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "clean self-consistent 1D BCS": {
+      "error": 2.1573412500863753e-10,
+      "tolerance": 5e-08,
+      "pass": true
+    },
+    "clean excitation gap": {
+      "error": 2.1573376418615453e-10,
+      "tolerance": 5e-08,
+      "pass": true
+    },
+    "atomic limit: every local Delta": {
+      "error": 1.571391077370804e-09,
+      "tolerance": 5e-08,
+      "pass": true
+    },
+    "FFT: analytic three coefficients": {
+      "error": 2.220446049250313e-16,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "FFT: direct DFT": {
+      "error": 2.4309546568097986e-16,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "FFT: Parseval": {
+      "error": 5.551115123125783e-17,
+      "tolerance": 2e-11,
+      "pass": true
+    },
+    "QP local update: translation covariance": {
+      "error": 2.7755575615628914e-16,
+      "tolerance": 2e-11,
+      "pass": true
+    }
+  },
+  "additional": {
+    "plane wave k": 4.440892098500626e-16,
+    "plane wave x": 1.3877787807814457e-17,
+    "single-site k": 1.3877787807814457e-17,
+    "single-site x": 0.0,
+    "projector analytical k": 2.220446049250313e-16,
+    "projector analytical x": 6.938893903907228e-18,
+    "projector electronic weight": 1.1102230246251565e-16,
+    "projector normalized u": 2.220446049250313e-16,
+    "projector rotation invariance": 2.220446049250313e-16,
+    "AA anticommuting h": 2.4424906541753444e-15,
+    "AA symmetry commutator": 2.4424906541753444e-15,
+    "AA symmetry square": 0.0
+  }
+}
