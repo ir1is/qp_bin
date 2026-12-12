@@ -1,0 +1,81 @@
+check,error,tolerance
+plane wave,6.661338147750939e-16,2e-11
+single site,1.3877787807814457e-17,2e-11
+IPR uniform,0.0,2e-11
+IPR single site,0.0,2e-11
+constant and cosine,7.719657314826084e-16,2e-11
+IPR of cosine,3.469446951953614e-17,2e-11
+full gap convolution I,2.6970318201899615e-16,2e-11
+full gap convolution II,3.330675582766142e-16,2e-11
+full gap convolution III,2.3182000763782493e-16,2e-11
+summary I N,0.0,5e-09
+summary I p,0.0,5e-09
+summary I V1,0.0,5e-09
+summary I V2,0.0,5e-09
+summary I mu,9.992007221626409e-16,5e-09
+summary I mean_delta,4.163336342344337e-17,5e-09
+summary I max_delta,1.6653345369377348e-16,5e-09
+summary I edge_energy,8.881784197001252e-16,5e-09
+summary I qp_gap,1.3877787807814457e-17,5e-09
+summary I filling,2.220446049250313e-16,5e-09
+summary I edge_multiplicity,0.0,5e-09
+summary I iterations,0.0,5e-09
+summary II N,0.0,5e-09
+summary II p,0.0,5e-09
+summary II V1,0.0,5e-09
+summary II V2,0.0,5e-09
+summary II mu,1.5543122344752192e-15,5e-09
+summary II mean_delta,8.326672684688674e-17,5e-09
+summary II max_delta,1.6653345369377348e-16,5e-09
+summary II edge_energy,1.7763568394002505e-15,5e-09
+summary II qp_gap,2.220446049250313e-15,5e-09
+summary II filling,1.1102230246251565e-16,5e-09
+summary II edge_multiplicity,0.0,5e-09
+summary II iterations,0.0,5e-09
+summary III N,0.0,5e-09
+summary III p,0.0,5e-09
+summary III V1,0.0,5e-09
+summary III V2,0.0,5e-09
+summary III mu,4.440892098500626e-16,5e-09
+summary III mean_delta,1.3877787807814457e-17,5e-09
+summary III max_delta,3.3306690738754696e-16,5e-09
+summary III edge_energy,1.7763568394002505e-15,5e-09
+summary III qp_gap,4.996003610813204e-16,5e-09
+summary III filling,6.661338147750939e-16,5e-09
+summary III edge_multiplicity,0.0,5e-09
+summary III iterations,0.0,5e-09
+Gram I,1.1102230246251565e-15,2e-11
+direct DFT u and v I,1.5717748710255455e-16,2e-11
+direct DFT delta I,1.0547264603992416e-15,2e-11
+Parseval I,4.263256414560601e-14,2e-11
+DC I,7.105427357601002e-15,2e-11
+fftshift I,0.0,0.0
+real-space residual I vector 0,5.192244204033081e-16,2e-11
+momentum upper I vector 0,4.441388281568137e-16,2e-11
+momentum lower I vector 0,4.741777020733395e-16,2e-11
+Gram II,8.881784197001252e-16,2e-11
+direct DFT u and v II,4.163344753520487e-17,2e-11
+direct DFT delta II,4.507467055711475e-16,2e-11
+Parseval II,1.4210854715202004e-13,2e-11
+DC II,0.0,2e-11
+fftshift II,0.0,0.0
+real-space residual II vector 0,1.7763568394002505e-15,2e-11
+momentum upper II vector 0,3.955276643298467e-16,2e-11
+momentum lower II vector 0,2.777573240787105e-16,2e-11
+Gram III,3.3306690738754696e-16,2e-11
+direct DFT u and v III,7.44309312565416e-17,2e-11
+direct DFT delta III,9.215616658128703e-16,2e-11
+Parseval III,4.263256414560601e-14,2e-11
+DC III,7.105427357601002e-15,2e-11
+fftshift III,0.0,0.0
+real-space residual III vector 0,9.992007221626409e-16,2e-11
+momentum upper III vector 0,4.467030625656093e-16,2e-11
+momentum lower III vector 0,4.67516156598437e-16,2e-11
+real-space residual III vector 1,1.5473191304626877e-15,2e-11
+momentum upper III vector 1,6.364212340685944e-16,2e-11
+momentum lower III vector 1,5.965085880630646e-16,2e-11
+critical projector rotation,6.938893903907228e-18,2e-11
+critical orthogonality,3.217550990837428e-17,2e-11
+HPC phase II k,0.0,2e-10
+HPC phase II u,6.574970602690744e-14,2e-10
+HPC phase II delta,2.4868995751603507e-14,2e-10
