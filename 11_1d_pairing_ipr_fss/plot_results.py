@@ -1,4 +1,4 @@
-"""Redraw plots without an eigensolve: python plot_results.py [--data data --out figures]."""
+"""Redraw plots without an eigensolve: python plot_results.py [--data data --out replotted]."""
 import argparse, csv
 from pathlib import Path
 import matplotlib
@@ -29,6 +29,15 @@ def base(ax):
     ax.set_xticks([-.5,-.25,0,.25,.5])
     ax.set_ylim(bottom=0)
 
+def source_file(src, name):
+    """Use fresh analysis outputs first; fall back to the archived supplementary data."""
+    primary = src / name
+    if primary.is_file():
+        return primary
+    if src.resolve() == (Path(__file__).resolve().parent / 'data'):
+        return src.parent / 'supplementary' / 'data' / name
+    return primary
+
 def fourier(src,out):
     N,p=2584,1597
     f=np.fft.fftshift(np.fft.fftfreq(N))
@@ -36,7 +45,7 @@ def fourier(src,out):
     fig,aa=plt.subplots(3,2,figsize=(10.2,7.15),sharex=True)
     fig.subplots_adjust(hspace=.47,wspace=.25)
     for i,phase in enumerate(phases):
-        with np.load(src/f'edge_{phase}.npz') as raw:
+        with np.load(source_file(src, f'edge_{phase}.npz')) as raw:
             u,d=raw['U'][:,0],raw['delta']
         for j,y in enumerate([P(u),P(d)]):
             ax=aa[i,j]
@@ -55,7 +64,7 @@ def fourier(src,out):
     fig,aa=plt.subplots(3,1,figsize=(10.1,6.45),sharex=True)
     fig.subplots_adjust(hspace=.53)
     for i,phase in enumerate(phases):
-        with np.load(src/f'edge_{phase}.npz') as raw: y=P(raw['delta'])
+        with np.load(source_file(src, f'edge_{phase}.npz')) as raw: y=P(raw['delta'])
         ax=aa[i]
         ax.set_title(labels[i],loc='left',pad=7)
         ax.set_ylabel(r'$|\Delta_k/t|^2$')
@@ -75,7 +84,7 @@ def fourier(src,out):
                      Line2D([],[],color=red,ls='--',label=r'Predicted position  •  label $=|j|$ for $jQ$')],
                      ncol=2,loc='lower right',bbox_to_anchor=(1,1.005),borderaxespad=0)
     save(fig,out/'pairing_harmonics.png')
-    with np.load(src/'edge_III.npz') as raw:
+    with np.load(source_file(src, 'edge_III.npz')) as raw:
         a,b=[P(u) for u in raw['U'].T]
     fig,aa=plt.subplots(1,3,figsize=(10.25,2.7),sharey=True)
     fig.subplots_adjust(wspace=.14)
@@ -92,7 +101,7 @@ def fourier(src,out):
 
 def fss(src,out):
     def read(name):
-        with open(src/name,encoding='utf-8-sig') as f: return list(csv.DictReader(f))
+        with open(source_file(src,name),encoding='utf-8-sig') as f: return list(csv.DictReader(f))
     rows=read('fss.csv')
     parity={(r['phase'],int(r['N'])):float(r['MIPR_parity']) for r in read('parity.csv')}
     fig,aa=plt.subplots(2,2,figsize=(10,7.35))
@@ -134,12 +143,12 @@ def fss(src,out):
 
 def draw(src,out):
     out.mkdir(exist_ok=True,parents=True)
-    if all((src/f'edge_{p}.npz').is_file() for p in phases): fourier(src,out)
+    if all(source_file(src,f'edge_{p}.npz').is_file() for p in phases): fourier(src,out)
     fss(src,out)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data',type=Path,default=Path('data'))
-    parser.add_argument('--out',type=Path,default=Path('figures'))
+    parser.add_argument('--out',type=Path,default=Path('replotted'))
     args=parser.parse_args()
     draw(args.data,args.out)

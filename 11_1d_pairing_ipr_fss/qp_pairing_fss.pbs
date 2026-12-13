@@ -1,0 +1,43 @@
+#!/bin/bash
+#PBS -N qp_pairing_fss
+#PBS -l select=1:ncpus=8:mem=16gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit from 11_1d_pairing_ipr_fss}"
+test -f pairing_ipr.py
+test -f solve_fields.py
+
+# Use an existing environment; do not install packages in the job.
+if [[ -z "${PYTHON_BIN:-}" ]]; then
+    if [[ -x .venv/bin/python ]]; then
+        PYTHON_BIN="$PWD/.venv/bin/python"
+    elif [[ -x ../.venv/bin/python ]]; then
+        PYTHON_BIN="$(cd .. && pwd)/.venv/bin/python"
+    else
+        if type module >/dev/null 2>&1; then
+            module load utils/python/3.12.2
+        fi
+        PYTHON_BIN=python3
+    fi
+fi
+"$PYTHON_BIN" -c 'import numpy, scipy, matplotlib'
+THREADS="${PBS_NCPUS:-8}"
+export OMP_NUM_THREADS="$THREADS"
+export OPENBLAS_NUM_THREADS="$THREADS"
+export MKL_NUM_THREADS="$THREADS"
+
+RUN="runs/${PBS_JOBID:-local_$(date +%Y%m%d_%H%M%S)}"
+mkdir -p runs
+mkdir "$RUN"
+case "${MODE:-analyse}" in
+    analyse)
+        "$PYTHON_BIN" -u pairing_ipr.py --out "$RUN/results"
+        ;;
+    solve)
+        "$PYTHON_BIN" -u solve_fields.py --out "$RUN/fields.npz"
+        "$PYTHON_BIN" -u pairing_ipr.py --fields "$RUN/fields.npz" --no-reference --out "$RUN/results"
+        ;;
+    *) echo "MODE must be analyse or solve" >&2; exit 2 ;;
+esac
