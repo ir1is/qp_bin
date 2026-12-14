@@ -1,5 +1,5 @@
 """Figs. 2 and 3 of Oliveira et al.: analyse saved real fields by full BdG.
-Default: read supplementary/data/fields.npz; write fresh CSVs + figures under ./results/.
+Default: read data/fields.npz; write fresh CSVs + figures under ./results/.
 Requires project 10 next to this directory. Units t=1, g=1, T=0, PBC.
 """
 from pathlib import Path
@@ -8,9 +8,6 @@ import re
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'10_1d_quasiperiodic_fourier'))
 import qp_fig2_1d as q
 import numpy as np
-
-PROJECT = Path(__file__).resolve().parent
-ARCHIVE = PROJECT / 'supplementary' / 'data'
 
 def ipr(a):
     w = np.abs(a)**2
@@ -252,16 +249,16 @@ def compare_localized(out,csvpath):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--fields',type=Path,default=ARCHIVE / 'fields.npz')
+    parser.add_argument('--fields',type=Path,default=Path('data/fields.npz'))
     parser.add_argument('--out',type=Path,default=Path('results'))
     parser.add_argument('--no-reference',action='store_true',help='Skip comparison with archived N=2584 HPC files')
     args=parser.parse_args()
     args.out.mkdir(exist_ok=False,parents=True)
     out=args.out
     rows=analyse(args.fields,out)
-    checks(out,rows,None if args.no_reference else PROJECT / 'data' / 'summary.csv')
+    checks(out,rows,None if args.no_reference else Path('data/summary.csv'))
     if not args.no_reference and any(r['N']==2584 for r in rows):
-        compare_localized(out,ARCHIVE / 'phase_II_fourier.csv')
+        compare_localized(out,Path('data/phase_II_fourier.csv'))
     parity=parity_all(args.fields,out,rows)
     scaling(rows,parity,out)
     from plot_results import draw

@@ -31,9 +31,10 @@ export MKL_NUM_THREADS="$THREADS"
 RUN="runs/${PBS_JOBID:-local_$(date +%Y%m%d_%H%M%S)}"
 mkdir -p runs
 mkdir "$RUN"
-case "${MODE:-analyse}" in
+case "${MODE:-solve}" in
     analyse)
-        "$PYTHON_BIN" -u pairing_ipr.py --out "$RUN/results"
+        : "${FIELDS:?Set FIELDS to the path of a saved fields.npz}"
+        "$PYTHON_BIN" -u pairing_ipr.py --fields "$FIELDS" --out "$RUN/results"
         ;;
     solve)
         "$PYTHON_BIN" -u solve_fields.py --out "$RUN/fields.npz"

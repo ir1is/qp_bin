@@ -9,8 +9,6 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'10_1d_quasiperiodic_f
 import qp_fig2_1d as q
 import numpy as np
 
-ARCHIVE = Path(__file__).resolve().parent / 'supplementary' / 'data'
-
 def backend(path, nfreq):
     # For B real symmetric, sign(B)/2 = -integral_0^inf Re(i*w-B)^(-1) dw/pi.
     # Tangent map and Gauss-Legendre; off-diagonal Nambu blocks give F.
@@ -41,7 +39,7 @@ def critical_tolerance_test(fast, target):
     h,W,bonds=q.normal_h(N,1.,2.)
     mu=q.normal_half_mu(h)
     h-=mu*np.eye(N)
-    with np.load(ARCHIVE / 'fields.npz') as fields:
+    with np.load('data/fields.npz') as fields:
         d0=fields['N2584_III']
     d=d0.copy()
     for i in range(100):
@@ -51,7 +49,7 @@ def critical_tolerance_test(fast, target):
     else:
         raise ArithmeticError('Refinement failed')
     rhs,_,_,e,_=q.evaluate(h,d,1.)
-    with np.load(ARCHIVE / 'edge_III.npz') as edge:
+    with np.load('data/edge_III.npz') as edge:
         old=edge['E']
     record=dict(N=N,phase='III',additional_updates=i,max_field_change=max(abs(d-d0)),
                 dense_residual=max(abs(rhs-d)),old_splitting=old[1]-old[0],
@@ -67,7 +65,7 @@ def critical_tolerance_test(fast, target):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--library',type=Path,help='Optional shared library compiled from supplementary/green.cpp')
+    ap.add_argument('--library',type=Path,help='Optional compiled green.cpp shared library')
     ap.add_argument('--nfreq',type=int,default=80)
     ap.add_argument('--sizes',nargs='+',type=int,default=[34,55,89,144,233,377,610,987,1597,2584])
     ap.add_argument('--out',type=Path,default=Path('recomputed.npz'))
