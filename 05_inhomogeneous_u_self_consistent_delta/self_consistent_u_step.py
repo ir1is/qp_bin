@@ -51,9 +51,26 @@ def iteration_record(step, delta, pair_amplitude, rhs, next_delta, residual, tol
     }
 
 
-def solve_pairing(h, u_site, *, history=None):
+def initial_field(n, kind="uniform", seed=17):
+    """Draw one real value per site without using the interaction or site coordinates."""
+    if kind == "uniform":
+        return np.full(n, SEED_DELTA)
+    if kind not in {"positive", "signed"}:
+        raise ValueError(f"Unknown initial field: {kind}")
+    stream = np.random.SeedSequence(seed, spawn_key=(0 if kind == "positive" else 1,))
+    rng = np.random.Generator(np.random.PCG64(stream))
+    if kind == "positive":
+        return rng.uniform(0.02, 0.38, size=n)  # E[Delta/t]=0.2
+    return rng.uniform(-0.4, 0.4, size=n)       # E[|Delta|/t]=0.2
+
+
+def solve_pairing(h, u_site, *, initial=None, mix=MIX, history=None):
     """Solve Delta_i = U_i F_i at every site in the real pairing channel."""
-    delta = np.full(u_site.size, SEED_DELTA)  # Same uniform seed as clean_gap_fss.
+    if initial is not None and np.iscomplexobj(initial):
+        raise ValueError("This solver iterates real fields only.")
+    delta = initial_field(u_site.size) if initial is None else np.array(initial, dtype=float, copy=True)
+    if delta.shape != (u_site.size,) or not np.isfinite(delta).all() or not 0 < mix <= 1:
+        raise ValueError("Initial field must be finite with one value per site; require 0 < mix <= 1.")
 
     for step in range(1, MAX_ITERATIONS + 1):
         energy, u, v = bdg_eigenpairs(h, delta)
@@ -67,7 +84,7 @@ def solve_pairing(h, u_site, *, history=None):
         residual = float(np.max(np.abs(rhs - delta)))
         tolerance = float(ATOL + RTOL * np.max(np.abs(delta)))
         converged = residual <= tolerance
-        next_delta = None if converged else (1 - MIX) * delta + MIX * rhs
+        next_delta = None if converged else (1 - mix) * delta + mix * rhs
         if history is not None:
             history.append(iteration_record(step, delta, pair_amplitude, rhs,
                                             next_delta, residual, tolerance,
@@ -110,8 +127,9 @@ def save_plot(u_x, delta_x, reference, output):
     ax_delta.plot(x, delta_x, "-o", color="#187A63", lw=1.8, ms=5,
                   label="Self-consistent BdG")
     pad = 0.13 * max(np.ptp(np.r_[delta_x, reference]), np.max(delta_x) / 4)
+    low = min(delta_x.min(), min(reference))
     ax_delta.set(title="Pairing field", ylabel=r"$\overline{\Delta}(x)/t$",
-                 ylim=(max(0, min(delta_x.min(), min(reference)) - pad),
+                 ylim=((low-pad if low < 0 else max(0, low-pad)),
                        max(delta_x.max(), max(reference)) + pad))
     ax_delta.legend(frameon=False, loc="center right", fontsize=9)
 
@@ -132,6 +150,10 @@ def main():
     parser.add_argument("--L", type=int, default=16)
     parser.add_argument("--u-left", type=float, default=3.0, help="Left U/t.")
     parser.add_argument("--u-right", type=float, default=2.0, help="Right U/t.")
+    parser.add_argument("--initial", choices=("uniform", "positive", "signed"), default="uniform")
+    parser.add_argument("--rng-seed", type=int, default=17, help="PCG64 seed for site-independent draws.")
+    parser.add_argument("--mix", type=float, default=MIX, help="Fraction of the new RHS used in each update.")
+    parser.add_argument("--print-f", action="store_true", help="Print column means of F, their finite-L BCS reference and difference.")
     parser.add_argument("--output", type=Path, help="PNG path; iteration JSON uses the same stem.")
     args = parser.parse_args()
     L = args.L
@@ -140,6 +162,8 @@ def main():
         parser.error("--L must be even and at least 4.")
     if not all(np.isfinite(u) and u > 0 for u in (args.u_left, args.u_right)):
         parser.error("Both U/t values must be finite and positive.")
+    if args.rng_seed < 0 or not 0 < args.mix <= 1:
+        parser.error("Require a nonnegative RNG seed and 0 < --mix <= 1.")
     output = args.output or Path(f"self_consistent_u_step_L{L}.png")
     history_path = output.with_name(f"{output.stem}_iterations.json")
     if output.suffix.lower() != ".png" or output.exists() or history_path.exists():
@@ -149,11 +173,14 @@ def main():
     u_site = np.tile(u_x, L)  # Site index i = x + L*y.
     history = []
     delta, steps, residual, ph_error, rhs_error = solve_pairing(
-        normal_matrix(L), u_site, history=history,
+        normal_matrix(L), u_site, initial=initial_field(L*L, args.initial, args.rng_seed),
+        mix=args.mix, history=history,
     )
     delta_x = delta.reshape(L, L).mean(axis=0)  # Average over y after convergence.
     reference = tuple(finite_bcs_gap(L, u) for u in (args.u_left, args.u_right))
-    save_plot(u_x, delta_x, reference, output)
+    # One global sign sets the displayed phase relative to the positive BCS branch.
+    gauge = 1 if delta.sum() >= 0 else -1
+    save_plot(u_x, gauge*delta_x, reference, output)
     trace = {
         "schema_version": 1,
         "parameters": {
@@ -166,8 +193,11 @@ def main():
             "hopping_matrix_element_over_t": -1.0,
             "u_left_over_t": args.u_left,
             "u_right_over_t": args.u_right,
-            "seed_delta_over_t": SEED_DELTA,
-            "mix": MIX,
+            "seed_delta_over_t": SEED_DELTA if args.initial == "uniform" else None,
+            "initial_kind": args.initial,
+            "rng_seed": args.rng_seed if args.initial != "uniform" else None,
+            "rng_stream": {"uniform": None, "positive": 0, "signed": 1}[args.initial],
+            "mix": args.mix,
             "atol_over_t": ATOL,
             "rtol": RTOL,
             "max_iterations": MAX_ITERATIONS,
@@ -178,6 +208,7 @@ def main():
             "residual_max_over_t": residual,
             "particle_hole_error_over_t": ph_error,
             "gap_sum_error_over_t": rhs_error,
+            "display_global_sign": gauge,
             "homogeneous_reference_delta_over_t": {"left": reference[0], "right": reference[1]},
         },
         "iterations": history,
@@ -190,7 +221,13 @@ def main():
     print(f"Iterations: {steps} | Max gap residual/t: {residual:.2e}")
     print(f"Homogeneous Delta/t left/right: {reference[0]:.6f}, {reference[1]:.6f}")
     print(f"Interface Delta/t at x={L//2-1},{L//2}: "
-          f"{delta_x[L//2-1]:.6f}, {delta_x[L//2]:.6f}")
+          f"{gauge*delta_x[L//2-1]:.6f}, {gauge*delta_x[L//2]:.6f}")
+    if args.print_f:
+        f_x = gauge*np.asarray(history[-1]["sites"]["pair_amplitude"]).reshape(L,L).mean(axis=0)
+        f_ref = np.where(np.arange(L) < L//2, reference[0], reference[1])/u_x
+        print(" x       F_BdG       F_hom    difference")
+        for x in range(L):
+            print(f"{x:2d}  {f_x[x]:10.7f}  {f_ref[x]:10.7f}  {f_x[x]-f_ref[x]:+11.7f}")
     print(f"Particle-hole error/t: {ph_error:.2e} | Gap-sum error/t: {rhs_error:.2e}")
     print(f"Saved: {output}")
     print(f"Saved: {history_path}")
